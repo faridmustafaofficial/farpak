@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sirli Kart Oyunu</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+            background-color: #ffeb3b;
+            background-image: radial-gradient(#ff9800 15%, transparent 16%);
+            background-size: 20px 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .comic-box {
+            background-color: white;
+            border: 5px solid black;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 10px 10px 0px black;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #d32f2f;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #ffeb3b;
+            border-bottom: 3px dashed black;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            font-family: inherit;
+            font-size: 20px;
+            padding: 10px;
+            border: 3px solid black;
+            border-radius: 10px;
+            width: 80%;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 0px gray;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background-color: #2196f3;
+            border: 4px solid black;
+            border-radius: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0px black;
+            text-transform: uppercase;
+            margin: 5px;
+            transition: 0.1s;
+        }
+
+        button:active {
+            transform: translate(5px, 5px);
+            box-shadow: 0px 0px 0px black;
+        }
+
+        .btn-card {
+            background-color: #e91e63;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+
+        #error-msg {
+            color: red;
+            font-weight: bold;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="comic-box">
+        <h1>GİZLİ BÖLMƏ!</h1>
+        <p>Bura daxil olmaq üçün kitabdakı şifrəni (kodu) bilməlisən:</p>
+        <input type="password" id="secret-code" placeholder="Kodu bura yaz...">
+        <br>
+        <button onclick="checkCode()">Daxil Ol</button>
+        <p id="error-msg">Səhv kod! Yenidən cəhd et.</p>
+    </div>
+
+    <div id="selection-screen" class="comic-box hidden">
+        <h1>ƏLA! İÇƏRİDƏSƏN!</h1>
+        <p>Kitabın 15-ci səhifəsində hansı kartı seçmişdin?</p>
+        <button class="btn-card" onclick="showResult('P')">"P" KARTI (Özüm)</button>
+        <button class="btn-card" onclick="showResult('S')">"S" KARTI (Sevgi)</button>
+        <button class="btn-card" onclick="showResult('F')">"F" KARTI (Sən)</button>
+    </div>
+
+    <div id="result-screen" class="comic-box hidden">
+        <h1 id="result-title">NƏTİCƏ</h1>
+        <p id="result-text"></p>
+        <button style="background-color: #ff9800; margin-top: 20px;" onclick="goBack()">Yenidən Seç</button>
+    </div>
+
+    <script>
+        function checkCode() {
+            var code = document.getElementById("secret-code").value;
+            if (code === "505") {
+                document.getElementById("login-screen").classList.add("hidden");
+                document.getElementById("selection-screen").classList.remove("hidden");
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function showResult(card) {
+            document.getElementById("selection-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+
+            var title = "";
+            var text = "";
+
+            if (card === 'P') {
+                title = "ŞILTAQ QƏHRƏMAN!";
+                text = "Daxilindəki 'şıltaq qız uşağı' hazırda ön plandadır. Sən bu hekayənin, mənim həyatımın kraliçası və baş qəhrəmanı olduğunu çox yaxşı bilirsən. Özünü güvəndə, əzizlənmiş və sevilmiş hiss edirsən. Bu seçim, 'mən sənin mərkəzinəm və bundan çox xoşum gəlir' deməyin ən şirin yoludur!";
+            } else if (card === 'S') {
+                title = "GƏLƏCƏYİN ANASI!";
+                text = "Şüuraltın tamamilə gələcəyimizə, xoşbəxtliyimizə və quracağımız isti yuvaya köklənib. Sən qəlbində mənə o qədər güvənirsən ki, hekayəmizin ən gözəl bəhrəsini - qızımızı xəyal edirsən. Bu kartı seçmək sənin içindəki ana şəfqətinin və 'səninlə bir ömür varam' hissinin sübutudur.";
+            } else if (card === 'F') {
+                title = "GÖZÜN MƏNDƏDİR!";
+                text = "Hazırda gözün məndən başqasını görmür! Bütün diqqətin, sevgin və heyranlığın mənə yönəlib. Bəlkə də bu sürprizi hazırladığım üçün içində mənə qarşı böyük bir minnətdarlıq var və qollarını boynuma dolamaq istəyirsən. Qəlbinin tam mərkəzinə məni qoymusan.";
+            }
+
+            document.getElementById("result-title").innerText = title;
+            document.getElementById("result-text").innerText = text;
+        }
+
+        function goBack() {
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("selection-screen").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>
